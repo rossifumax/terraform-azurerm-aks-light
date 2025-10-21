@@ -71,12 +71,14 @@ resource "azurerm_kubernetes_cluster" "main" {
 
   identity {
     type         = "UserAssigned"
-    identity_ids = [coalesce(var.user_assigned_identity.id, azurerm_user_assigned_identity.main[0].id)]
+    identity_ids = [coalesce(var.user_assigned_identity.id, one(azurerm_user_assigned_identity.main[*].id))]
   }
 
   dynamic "kubelet_identity" {
     for_each = var.user_assigned_identity[*]
     content {
+      client_id = var.user_assigned_identity.client_id
+      object_id = var.user_assigned_identity.object_id
       user_assigned_identity_id = var.user_assigned_identity.id
     }
   }

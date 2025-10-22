@@ -40,6 +40,10 @@ resource "azurerm_kubernetes_cluster" "main" {
     }
   }
 
+  bootstrap_profile {
+    artifact_source = "Cache"
+  }
+
   network_profile {
     network_plugin      = var.network_plugin.name
     network_plugin_mode = local.is_network_cni && lower(var.network_plugin.cni_mode) == "overlay" ? "overlay" : null
@@ -74,14 +78,14 @@ resource "azurerm_kubernetes_cluster" "main" {
     identity_ids = [coalesce(var.user_assigned_identity.id, one(azurerm_user_assigned_identity.main[*].id))]
   }
 
-  dynamic "kubelet_identity" {
-    for_each = var.user_assigned_identity[*]
-    content {
-      client_id = var.user_assigned_identity.client_id
-      object_id = var.user_assigned_identity.object_id
-      user_assigned_identity_id = var.user_assigned_identity.id
-    }
-  }
+  # dynamic "kubelet_identity" {
+  #   for_each = var.user_assigned_identity[*]
+  #   content {
+  #     client_id = var.user_assigned_identity.client_id
+  #     object_id = var.user_assigned_identity.object_id
+  #     user_assigned_identity_id = var.user_assigned_identity.id
+  #   }
+  # }
 
   dynamic "oms_agent" {
     for_each = var.oms_agent[*]

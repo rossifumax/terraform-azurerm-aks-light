@@ -92,7 +92,7 @@ variable "private_dns_zone_role_assignment_enabled" {
 variable "user_assigned_identity" {
   description = "Existing Azure Kubernetes Service User Assigned Identity to use. If not provided, a new User Assigned Identity will be created."
   type = object({
-    id = string
+    id        = string
     client_id = optional(string)
     object_id = optional(string)
   })

@@ -40,10 +40,6 @@ resource "azurerm_kubernetes_cluster" "main" {
     }
   }
 
-  bootstrap_profile {
-    artifact_source = "Cache"
-  }
-
   network_profile {
     network_plugin      = var.network_plugin.name
     network_plugin_mode = local.is_network_cni && lower(var.network_plugin.cni_mode) == "overlay" ? "overlay" : null
